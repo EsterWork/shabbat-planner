@@ -236,7 +236,7 @@ function viewShop() {
   const cats = [...SHOP_CATS, ...new Set(items.map(i => i.cat).filter(c => c && !SHOP_CATS.includes(c)))];
   return `<div class="row between"><h2>רשימת קניות</h2><div class="row">
     <button class="btn ghost sm" data-a="gen-shop">⚡ בניה מהתפריט</button>
-    <button class="btn ghost sm" data-a="wa-shop">שיתוף בוואטסאפ</button>
+    <button class="btn ghost sm" data-a="copy-shop">העתקת הרשימה</button>
     <button class="btn ghost sm" data-a="hide-bought">${hideBought ? 'הצגת שנקנו' : 'הסתרת שנקנו'}</button>
     <button class="btn ghost sm danger" data-a="clear-bought">מחיקת שנקנו</button></div></div>
   <form class="quick" id="quick"><input name="name" placeholder="מה לקנות?" required><input name="qty" placeholder="כמות">
@@ -318,7 +318,7 @@ document.addEventListener('click', e => {
     case 'dish-shop': dishShop(id); break;
     case 'hide-bought': hideBought = !hideBought; render(); break;
     case 'clear-bought': if (S.shopping.some(s => s.bought) && confirm('למחוק את כל הפריטים שסומנו כנקנו?')) { S.shopping = S.shopping.filter(s => !s.bought); save(); render(); } break;
-    case 'wa-shop': { const t = shopText(); if (!t) return toast('אין פריטים לשיתוף'); window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank'); break; }
+    case 'copy-shop': { const t = shopText(); if (!t) return toast('אין פריטים להעתקה'); navigator.clipboard.writeText(t).then(() => toast('הרשימה הועתקה'), () => prompt('העתיקו את הרשימה:', t)); break; }
     case 'sample': sample(); break;
     case 'share': {
       if (!ONLINE) return toast('השיתוף יופעל לאחר הגדרת Firebase (ראו README)');
