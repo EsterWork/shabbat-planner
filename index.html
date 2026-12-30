@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שבת משפחתית – מתכננים ביחד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="kicker">בס"ד · הכנות לשבת</div>
+      <h1 id="evTitle">שבת משפחתית</h1>
+      <div class="sub" id="evSub"></div>
+      <div class="sub" id="sync"></div>
+    </div>
+    <div class="row">
+      <button class="btn ghost light" data-a="share">🔗 שיתוף עם המשפחה</button>
+      <button class="btn ghost light" data-a="edit-event">✎ פרטי השבת</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main id="view"></main>
+
+<footer class="foot">
+  <button class="btn ghost" data-a="print">🖨 הדפסה</button>
+  <button class="btn ghost" data-a="export">⬇ גיבוי לקובץ</button>
+  <button class="btn ghost" data-a="import">⬆ טעינת גיבוי</button>
+  <button class="btn ghost danger" data-a="reset">איפוס הכול</button>
+  <input type="file" id="file" accept="application/json" hidden>
+  <p class="note">הנתונים נשמרים בדפדפן שלכם. כדי לשתף עם המשפחה – שלחו קובץ גיבוי, או שתפו את רשימת הקניות בוואטסאפ.</p>
+</footer>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div class="toast" id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

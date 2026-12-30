@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // גישה רק למי שמכיר את קוד החדר (ארוך ואקראי, מופיע בקישור).
+    // אין הרשאה לרשימת כל החדרים, ולכן אי אפשר לגלות חדרים של אחרים.
+    match /rooms/{room}/items/{item} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.t in ['event','people','schedule','dishes','tasks','shopping']
+        && request.resource.data.size() < 30
+        && room.size() >= 12 && room.size() <= 64;
+      allow delete: if request.auth != null;
+    }
+  }
+}
